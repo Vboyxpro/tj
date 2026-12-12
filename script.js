@@ -9,7 +9,7 @@ const tippInput = document.getElementById("tipp");
 const submitBtn = document.getElementById("submit-btn");
 const statusMsg = document.getElementById("status-msg");
 
-// Megjegyzett tippkód visszatöltése, ha korábban már tippelt
+// Megjegyzett tippkód visszatöltése
 const mentettKod = localStorage.getItem("minisoc_tippkod");
 if (mentettKod) {
     tippkodInput.value = mentettKod;
@@ -22,7 +22,6 @@ async function adatokatBetolt() {
         const data = await res.json();
 
         if (data.status === "ok") {
-            // Napi kérdés és határidő frissítése
             questionText.textContent = data.napiInfo.kerdes || "Jelenleg nincs aktív kérdés.";
             
             if (data.napiInfo.hatarido) {
@@ -32,7 +31,6 @@ async function adatokatBetolt() {
                 deadlineBadge.classList.add("hidden");
             }
 
-            // Ranglista kirajzolása
             leaderboardList.innerHTML = "";
             if (data.ranglista && data.ranglista.length > 0) {
                 data.ranglista.forEach(sor => {
@@ -57,7 +55,7 @@ async function adatokatBetolt() {
     }
 }
 
-// Tipp beküldése
+// Tipp beküldése GET paraméterekkel (így azonnal visszajön a válaszüzenet)
 tippForm.addEventListener("submit", async function(e) {
     e.preventDefault();
     const kod = tippkodInput.value.trim();
@@ -71,25 +69,25 @@ tippForm.addEventListener("submit", async function(e) {
     statusMsg.style.display = "none";
 
     try {
-        const res = await fetch(SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ tippkod: kod, tipp: tipp })
-        });
+        const kuldesUrl = `${SCRIPT_URL}?action=tipp&tippkod=${encodeURIComponent(kod)}&tipp=${encodeURIComponent(tipp)}`;
+        const res = await fetch(kuldesUrl);
         const result = await res.json();
 
         if (result.status === "ok") {
             localStorage.setItem("minisoc_tippkod", kod);
             statusMsg.textContent = result.message;
             statusMsg.className = "status-msg success";
+            statusMsg.style.display = "block";
             tippInput.value = "";
         } else {
             statusMsg.textContent = result.message;
             statusMsg.className = "status-msg error";
+            statusMsg.style.display = "block";
         }
     } catch (err) {
         statusMsg.textContent = "Hálózati hiba történt a küldéskor!";
         statusMsg.className = "status-msg error";
+        statusMsg.style.display = "block";
     } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Tipp beküldése";
