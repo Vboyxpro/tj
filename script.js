@@ -1,4 +1,4 @@
-const SCRIPT_URL = "IDE_MASOLD_A_WEBAPP_URLT";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4WvltLrBRilVUDBhrfqiMaIYwQcwVO2qWrM5Yin6XIFM_7o-jUb-8Ci7V0xR1k3_f1Q/exec";
 
 const questionText = document.getElementById("question-text");
 const deadlineBadge = document.getElementById("deadline-badge");
