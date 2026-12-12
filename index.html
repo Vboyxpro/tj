@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minisoc Tippjáték</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🏆 Minisoc Tippjáték</h1>
+    </div>
+
+    <div class="card">
+        <div class="question-label">Napi kérdés</div>
+        <div id="question-text" class="question-text">Kérdés betöltése...</div>
+        <div id="deadline-badge" class="deadline-badge hidden"></div>
+
+        <form id="tipp-form">
+            <div class="form-group">
+                <input type="text" id="tippkod" placeholder="Saját tippkódod (pl. 1234)" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="tipp" placeholder="Írd ide a tipped..." required>
+            </div>
+            <button type="submit" id="submit-btn">Tipp beküldése</button>
+        </form>
+
+        <div id="status-msg" class="status-msg"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📊 Élő Ranglista</div>
+        <div id="leaderboard-list">
+            <p class="muted-text">Ranglista betöltése...</p>
+        </div>
+    </div>
+
+    <div class="card rules-card">
+        <div class="card-title">📜 Játékszabályok és Nyeremény</div>
+        <ul class="rules-list">
+            <li>Minden napi kérdésre az <strong>első, határidőn belül</strong> beküldött tipp érvényes.</li>
+            <li>Tippelni kizárólag a saját, kiosztott tippkódoddal tudsz.</li>
+            <li>Helyes tippért +1 pont jár (kiemelt kérdéseknél akár több is).</li>
+            <li><strong>🎁 Év végi fődíj:</strong> Ide írd majd be a nyereményt!</li>
+        </ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
