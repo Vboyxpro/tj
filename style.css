@@ -1,0 +1,209 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #1c1e21;
+    display: flex;
+    justify-content: center;
+    padding: 20px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 26px;
+    color: #1877f2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.question-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1877f2;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.question-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #050505;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.deadline-badge {
+    display: inline-block;
+    background-color: #e7f3ff;
+    color: #1877f2;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #1877f2;
+}
+
+button {
+    width: 100%;
+    background-color: #1877f2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #166fe5;
+}
+
+button:disabled {
+    background-color: #a0c3f5;
+    cursor: not-allowed;
+}
+
+.status-msg {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    display: none;
+}
+
+.status-msg.success {
+    background-color: #d4edda;
+    color: #155724;
+    display: block;
+}
+
+.status-msg.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    display: block;
+}
+
+.rank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+.rank-row:last-child {
+    border-bottom: none;
+}
+
+.rank-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rank-pos {
+    font-weight: bold;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #e4e6eb;
+    font-size: 13px;
+}
+
+.rank-row:nth-child(1) .rank-pos { background-color: #ffd700; color: #000; }
+.rank-row:nth-child(2) .rank-pos { background-color: #c0c0c0; color: #000; }
+.rank-row:nth-child(3) .rank-pos { background-color: #cd7f32; color: #fff; }
+
+.rank-name {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.rank-points {
+    font-weight: bold;
+    color: #1877f2;
+    background-color: #e7f3ff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.rules-list {
+    padding-left: 20px;
+    color: #4b4f56;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.rules-list li {
+    margin-bottom: 6px;
+}
+
+.muted-text {
+    color: #65676b;
+    font-size: 14px;
+}
+
+.error-text {
+    color: #721c24;
+    font-size: 14px;
+}
